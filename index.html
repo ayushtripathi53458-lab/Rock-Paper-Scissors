@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <!-- Load Google Font 'Inter' for clean, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+ 
+    <main class="game-container">
+        <!-- Game Header -->
+        <header>
+            <h1>Rock Paper Scissors</h1>
+            <p class="subtitle">Choose your move to challenge the computer</p>
+        </header>
+ 
+        <!-- Scoreboard -->
+        <section class="scoreboard" aria-label="Game Scoreboard">
+            <div class="score-box">
+                <span class="score-label">You</span>
+                <span class="score-value" id="player-score">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">Draws</span>
+                <span class="score-value" id="draw-score">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">Computer</span>
+                <span class="score-value" id="computer-score">0</span>
+            </div>
+        </section>
+ 
+        <!-- Choice Comparison Arena -->
+        <section class="arena" aria-label="Current Round Choices">
+            <div class="combatant">
+                <span class="combatant-label">Your Choice</span>
+                <div class="choice-display" id="player-choice-display" aria-live="polite">❔</div>
+            </div>
+            
+            <div class="vs-badge">VS</div>
+            
+            <div class="combatant">
+                <span class="combatant-label">Computer</span>
+                <div class="choice-display" id="computer-choice-display" aria-live="polite">❔</div>
+            </div>
+        </section>
+ 
+        <!-- Round Result Banner -->
+        <section class="result-banner" id="result-banner" aria-live="polite">
+            <div class="result-title" id="result-title">Ready to Play!</div>
+            <div class="result-detail" id="result-detail">Select Rock, Paper, or Scissors below</div>
+        </section>
+ 
+        <!-- Player Controls -->
+        <section aria-label="Move Selection">
+            <p class="controls-label">Make your move</p>
+            <div class="choices-grid">
+                <button type="button" class="choice-btn" data-choice="rock" aria-label="Choose Rock">
+                    <span class="btn-emoji">🪨</span>
+                    <span class="btn-text">Rock</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="paper" aria-label="Choose Paper">
+                    <span class="btn-emoji">📄</span>
+                    <span class="btn-text">Paper</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="scissors" aria-label="Choose Scissors">
+                    <span class="btn-emoji">✂️</span>
+                    <span class="btn-text">Scissors</span>
+                </button>
+            </div>
+        </section>
+ 
+        <!-- Reset Action -->
+        <footer>
+            <button type="button" class="reset-btn" id="reset-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                </svg>
+                Reset Score
+            </button>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

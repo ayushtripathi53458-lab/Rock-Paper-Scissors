@@ -1,0 +1,352 @@
+:root {
+            --bg-gradient-start: #f8fafc;
+            --bg-gradient-end: #e2e8f0;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            
+            /* Accent & Status Colors */
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --win-color: #10b981;
+            --win-bg: #ecfdf5;
+            --lose-color: #ef4444;
+            --lose-bg: #fef2f2;
+            --draw-color: #f59e0b;
+            --draw-bg: #fffbeb;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+ 
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+ 
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            -webkit-tap-highlight-color: transparent;
+        }
+ 
+        /* Main Game Card Container */
+        .game-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+ 
+        /* Header Section */
+        header {
+            margin-bottom: 1.75rem;
+        }
+ 
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+ 
+        .subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+ 
+        /* Scoreboard Grid */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+ 
+        .score-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 0.875rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+ 
+        .score-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+ 
+        .score-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+ 
+        #player-score { color: var(--win-color); }
+        #computer-score { color: var(--lose-color); }
+        #draw-score { color: var(--draw-color); }
+ 
+        /* Arena: Player vs Computer Display */
+        .arena {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+ 
+        .combatant {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+ 
+        .combatant-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+ 
+        .choice-display {
+            width: 80px;
+            height: 80px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+ 
+        .choice-display.winner-glow {
+            border-color: var(--win-color);
+            box-shadow: 0 0 0 4px var(--win-bg), var(--shadow-md);
+            transform: scale(1.08);
+        }
+ 
+        .choice-display.loser-dim {
+            opacity: 0.65;
+            transform: scale(0.95);
+        }
+ 
+        .vs-badge {
+            background: var(--text-primary);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.35rem 0.6rem;
+            border-radius: 9999px;
+            letter-spacing: 0.05em;
+        }
+ 
+        /* Result Banner */
+        .result-banner {
+            min-height: 52px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.75rem;
+            background: #f1f5f9;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+ 
+        .result-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+ 
+        .result-detail {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            margin-top: 0.15rem;
+        }
+ 
+        /* Result State Modifiers */
+        .result-banner.win {
+            background: var(--win-bg);
+        }
+        .result-banner.win .result-title {
+            color: var(--win-color);
+        }
+ 
+        .result-banner.lose {
+            background: var(--lose-bg);
+        }
+        .result-banner.lose .result-title {
+            color: var(--lose-color);
+        }
+ 
+        .result-banner.draw {
+            background: var(--draw-bg);
+        }
+        .result-banner.draw .result-title {
+            color: var(--draw-color);
+        }
+ 
+        /* Choice Buttons Grid */
+        .controls-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.875rem;
+        }
+ 
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.875rem;
+            margin-bottom: 2rem;
+        }
+ 
+        .choice-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1rem 0.5rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-family: inherit;
+        }
+ 
+        .choice-btn:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.15);
+        }
+ 
+        .choice-btn:active {
+            transform: translateY(0) scale(0.95);
+        }
+ 
+        .choice-btn:focus-visible {
+            outline: 3px solid rgba(79, 70, 229, 0.4);
+            outline-offset: 2px;
+        }
+ 
+        .btn-emoji {
+            font-size: 2.25rem;
+            line-height: 1;
+            transition: transform 0.2s ease;
+        }
+ 
+        .choice-btn:hover .btn-emoji {
+            transform: scale(1.12);
+        }
+ 
+        .btn-text {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+ 
+        /* Reset Button */
+        .reset-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.65rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+ 
+        .reset-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-primary);
+            border-color: #cbd5e1;
+        }
+ 
+        .reset-btn:active {
+            transform: scale(0.97);
+        }
+ 
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0.5; }
+            70% { transform: scale(1.12); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+ 
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+ 
+        @keyframes pulseScore {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+ 
+        .animate-score {
+            animation: pulseScore 0.3s ease-out;
+        }
+ 
+        /* Responsive Tweaks for Larger Screens */
+        @media (min-width: 480px) {
+            .game-container {
+                padding: 2.5rem 2rem;
+            }
+            .choice-display {
+                width: 92px;
+                height: 92px;
+                font-size: 3rem;
+            }
+            .btn-emoji {
+                font-size: 2.5rem;
+            }
+        }
